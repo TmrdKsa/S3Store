@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S3 Store - Digital Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 40px 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Stats */
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin: 50px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Products Grid */
+        .products-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 16px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: rgba(20, 20, 20, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.15);
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .product-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .product-badge {
+            background: rgba(102, 126, 234, 0.15);
+            color: #667eea;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .product-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .product-description {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .product-features {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .feature-icon {
+            color: #4ade80;
+            font-size: 16px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .product-price {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .price-currency {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .buy-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .buy-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #141414;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            max-width: 550px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 30px 30px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .order-summary {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .summary-label {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .summary-value {
+            font-weight: 600;
+        }
+
+        .summary-total {
+            padding-top: 15px;
+            margin-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .payment-methods {
+            margin-bottom: 30px;
+        }
+
+        .payment-method {
+            background: rgba(255, 255, 255, 0.02);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .payment-method:hover {
+            border-color: rgba(102, 126, 234, 0.3);
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .payment-method.selected {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .payment-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .payment-info h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .payment-info p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .payment-form {
+            display: none;
+        }
+
+        .payment-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .success-screen.active {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(74, 222, 128, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 20px;
+        }
+
+        .success-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .success-message {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            max-width: 1400px;
+            margin: 80px auto 0;
+            padding: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .payment-logos {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .payment-logo {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                gap: 30px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">S3 Store</div>
+            <nav class="nav-links">
+                <a href="#products">المنتجات</a>
+                <a href="#about">حول</a>
+                <a href="#contact">تواصل</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>
+            أفضل المنتجات الرقمية<br>
+            <span class="gradient-text">بأسعار لا تقاوم</span>
+        </h1>
+        <p>احصل على أفضل الحسابات المميزة والبرامج الأصلية بأقل الأسعار مع ضمان كامل</p>
+        
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">1,200+</div>
+                <div class="stat-label">عميل سعيد</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2,500+</div>
+                <div class="stat-label">عملية بيع</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">دعم فني</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="section-header">
+            <h2 class="section-title">المنتجات المميزة</h2>
+            <p class="section-subtitle">تصفح مجموعتنا من المنتجات الرقمية عالية الجودة</p>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3 class="footer-title">طرق الدفع المتاحة</h3>
+            <div class="payment-logos">
+                <div class="payment-logo">💳 Visa</div>
+                <div class="payment-logo">💳 Mastercard</div>
+                <div class="payment-logo">💰 PayPal</div>
+                <div class="payment-logo">⚡ Stripe</div>
+            </div>
+            <p class="footer-text">© 2025 S3 Store. جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeModal()">×</button>
+                <h2 style="text-align: center; font-size: 24px;">إتمام الشراء</h2>
+            </div>
+
+            <div class="modal-body" id="checkoutBody">
+                <div class="order-summary">
+                    <h3 class="summary-title">ملخص الطلب</h3>
+                    <div class="summary-row">
+                        <span class="summary-label">المنتج</span>
+                        <span class="summary-value" id="summaryProduct"></span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">السعر</span>
+                        <span class="summary-value" id="summaryPrice"></span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>الإجمالي</span>
+                        <span id="summaryTotal"></span>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 15px; font-size: 18px;">اختر طريقة الدفع</h3>
+                <div class="payment-methods">
+                    <div class="payment-method" onclick="selectPayment('stripe')">
+                        <div class="payment-icon">💳</div>
+                        <div class="payment-info">
+                            <h4>بطاقة الائتمان</h4>
+                            <p>الدفع عبر Stripe (Visa, Mastercard, Amex)</p>
+                        </div>
+                    </div>
+                    <div class="payment-method" onclick="selectPayment('paypal')">
+                        <div class="payment-icon">💰</div>
+                        <div class="payment-info">
+                            <h4>PayPal</h4>
+                            <p>الدفع عبر حساب PayPal</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stripe Form -->
+                <div class="payment-form" id="stripeForm">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الكامل</label>
+                        <input type="text" class="form-input" id="cardName" placeholder="الاسم كما يظهر على البطاقة">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رقم البطاقة</label>
+                        <input type="text" class="form-input" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">تاريخ الانتهاء</label>
+                            <input type="text" class="form-input" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">CVV</label>
+                            <input type="text" class="form-input" id="cardCvv" placeholder="123" maxlength="4">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">البريد الإلكتروني</label>
+                        <input type="email" class="form-input" id="email" placeholder="your@email.com">
+                    </div>
+                    <button class="submit-button" onclick="processPayment('stripe')">
+                        إتمام الدفع 💳
+                    </button>
+                </div>
+
+                <!-- PayPal Form -->
+                <div class="payment-form" id="paypalForm">
+                    <div class="form-group">
+                        <label class="form-label">البريد الإلكتروني</label>
+                        <input type="email" class="form-input" id="paypalEmail" placeholder="your@email.com">
+                    </div>
+                    <button class="submit-button" onclick="processPayment('paypal')">
+                        الدفع عبر PayPal 💰
+                    </button>
+                </div>
+            </div>
+
+            <!-- Success Screen -->
+            <div class="success-screen" id="successScreen">
+                <div class="success-icon">✓</div>
+                <h2 class="success-title">تمت العملية بنجاح!</h2>
+                <p class="success-message">
+                    شكراً لك على الشراء من S3 Store<br>
+                    تم إرسال تفاصيل المنتج إلى بريدك الإلكتروني
+                </p>
+                <button class="submit-button" onclick="closeModal()">
+                    العودة إلى المتجر
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                title: "Netflix Premium",
+                description: "حساب نتفليكس بريميوم مدى الحياة مع جودة 4K",
+                price: 49.99,
+                icon: "🎬",
+                badge: "الأكثر مبيعاً",
+                features: [
+                    "جودة 4K Ultra HD",
+                    "مشاركة على 4 أجهزة",
+                    "تنزيل غير محدود",
+                    "ضمان مدى الحياة"
+                ]
+            },
+            {
+                id: 2,
+                title: "Spotify Premium",
+                description: "حساب سبوتيفاي بريميوم بدون إعلانات",
+                price: 29.99,
+                icon: "🎵",
+                badge: "مميز",
+                features: [
+                    "بدون إعلانات نهائياً",
+                    "تنزيل الموسيقى",
+                    "جودة صوت عالية",
+                    "ضمان 6 أشهر"
+                ]
+            },
+            {
+                id: 3,
+                title: "Windows 11 Pro",
+                description: "مفتاح تفعيل ويندوز 11 برو أصلي",
+                price: 79.99,
+                icon: "💻",
+                badge: "جديد",
+                features: [
+                    "ترخيص أصلي 100%",
+                    "تفعيل فوري",
+                    "تحديثات مجانية",
+                    "دعم فني مجاني"
+                ]
+            },
+            {
+                id: 4,
+                title: "Office 365",
+                description: "مايكروسوفت أوفيس 365 بجميع التطبيقات",
+                price: 59.99,
+                icon: "📊",
+                badge: "الأكثر مبيعاً",
+                features: [
+                    "Word, Excel, PowerPoint",
+                    "OneDrive 1TB",
+                    "Outlook Premium",
+                    "تحديثات دائمة"
+                ]
+            },
+            {
+                id: 5,
+                title: "Disney+ Premium",
+                description: "حساب ديزني بلس بريميوم مع محتوى حصري",
+                price: 39.99,
+                icon: "🏰",
+                badge: "مميز",
+                features: [
+                    "Marvel & Star Wars",
+                    "جودة 4K HDR",
+                    "بدون إعلانات",
+                    "ضمان 3 أشهر"
+                ]
+            },
+            {
+                id: 6,
+                title: "Adobe Creative Cloud",
+                description: "حزمة أدوبي الكاملة لجميع المبدعين",
+                price: 89.99,
+                icon: "🎨",
+                badge: "احترافي",
+                features: [
+                    "Photoshop, Illustrator",
+                    "Premiere Pro, After Effects",
+                    "100GB تخزين سحابي",
+                    "ضمان سنة كاملة"
+                ]
+            }
+        ];
+
+        let selectedProduct = null;
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-icon">${product.icon}</div>
+                        <div class="product-badge">${product.badge}</div>
+                    </div>
+                    <h3 class="product-title">${product.title}</h3>
+                    <p class="product-description">${product.description}</p>
+                    <div class="product-features">
+                        ${product.features.map(f => `
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>${f}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="price-currency">$</span>${product.price}
+                        </div>
+                        <button class="buy-button" onclick="openCheckout(${product.id})">
+                            شراء الآن
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCheckout(productId) {
+            selectedProduct = products.find(p => p.id === productId);
+            document.getElementById('summaryProduct').textContent = selectedProduct.title;
+            document.getElementById('summaryPrice').textContent = `$${selectedProduct.price}`;
+            document.getElementById('summaryTotal').textContent = `$${selectedProduct.price}`;
+            document.getElementById('paymentModal').classList.add('active');
+            document.getElementById('checkoutBody').style.display = 'block';
+            document.getElementById('successScreen').classList.remove('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function selectPayment(method) {
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            event.target.closest('.payment-method').classList.add('selected');
+            
+            document.querySelectorAll('.payment-form').forEach(form => {
+                form.classList.remove('active');
+            });
+            document.getElementById(method + 'Form').classList.add('active');
+        }
+
+        function processPayment(method) {
+            if (method === 'stripe') {
+                const name = document.getElementById('cardName').value;
+                const cardNumber = document.getElementById('cardNumber').value;
+                const expiry = document.getElementById('cardExpiry').value;
+                const cvv = document.getElementById('cardCvv').value;
+                const email = document.getElementById('email').value;
+
+                if (!name || !cardNumber || !expiry || !cvv || !email) {
+                    alert('الرجاء ملء جميع الحقول');
+                    return;
+                }
+
+                console.log('Processing Stripe payment...', {
+                    name, cardNumber, expiry, cvv, email,
+                    amount: selectedProduct.price,
+                    product: selectedProduct.title
+                });
+            } else if (method === 'paypal') {
+                const email = document.getElementById('paypalEmail').value;
+                
+                if (!email) {
+                    alert('الرجاء إدخال البريد الإلكتروني');
+                    return;
+                }
+
+                console.log('Processing PayPal payment...', {
+                    email,
+                    amount: selectedProduct.price,
+                    product: selectedProduct.title
+                });
+            }
+
+            setTimeout(() => {
+                document.getElementById('checkoutBody').style.display = 'none';
+                document.getElementById('successScreen').classList.add('active');
+            }, 1500);
+        }
+
+        function closeModal() {
+            document.getElementById('paymentModal').classList.remove('active');
+            document.getElementById('checkoutBody').style.display = 'block';
+            document.getElementById('successScreen').classList.remove('active');
+            document.querySelectorAll('input').forEach(input => input.value = '');
+            document.querySelectorAll('.payment-method').forEach(el => el.classList.remove('selected'));
+            document.querySelectorAll('.payment-form').forEach(form => form.classList.remove('active'));
+            document.body.style.overflow = 'auto';
+        }
+
+        // تنسيق رقم البطاقة
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+
+            const cardNumberInput = document.getElementById('cardNumber');
+            if (cardNumberInput) {
+                cardNumberInput.addEventListener('input', (e) => {
+                    let value = e.target.value.replace(/\s/g, '');
+                    let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+                    e.target.value = formattedValue;
+                });
+            }
+
+            const expiryInput = document.getElementById('cardExpiry');
+            if (expiryInput) {
+                expiryInput.addEventListener('input', (e) => {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length >= 2) {
+                        value = value.slice(0, 2) + '/' + value.slice(2, 4);
+                    }
+                    e.target.value = value;
+                });
+            }
+
+            // إغلاق المودال عند الضغط خارجه
+            document.getElementById('paymentModal').addEventListener('click', (e) => {
+                if (e.target.id === 'paymentModal') {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
